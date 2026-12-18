@@ -102,7 +102,7 @@ Third-party engine, library, font, and asset notices included with the
 game remain in force for those components.
 
 SUPPORT
-Discord: https://discord.gg/QuT87S3ZP
+Discord: https://discord.gg/D3JWeEtyVT
 YouTube: https://www.youtube.com/@WarForge2.0
 Business inquiries: playwarforge@gmail.com
 Downloads: https://github.com/Rabid-702/warforge-releases/releases

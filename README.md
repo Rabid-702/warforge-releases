@@ -12,7 +12,7 @@ source code.
 - **Signed Windows publisher:** **Cody Snyder**
 - **Current signed release:** Warforge **0.1.12**
 - **Downloads:** https://github.com/Rabid-702/warforge-releases/releases
-- **Discord:** https://discord.gg/QuT87S3ZP
+- **Discord:** https://discord.gg/D3JWeEtyVT
 - **YouTube:** https://www.youtube.com/@WarForge2.0
 - **Business inquiries:** playwarforge@gmail.com
 
@@ -160,7 +160,7 @@ game remain in force for those components.
 
 ## Support
 
-- Discord: https://discord.gg/QuT87S3ZP
+- Discord: https://discord.gg/D3JWeEtyVT
 - YouTube: https://www.youtube.com/@WarForge2.0
 - Business inquiries: playwarforge@gmail.com
 - Downloads/releases: https://github.com/Rabid-702/warforge-releases/releases
