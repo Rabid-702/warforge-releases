@@ -4,13 +4,13 @@
 
 Warforge is a 3D real-time strategy game in active development. Build a
 base, command your faction, and fight for the forge. This repository hosts
-official Windows installer releases only; it does not contain the game
+official Windows installer and Linux releases only; it does not contain the game
 source code.
 
 - **Developer:** Just In Time Studios
 - **Publisher branding:** CS Publishing
 - **Signed Windows publisher:** **Cody Snyder**
-- **Current signed release:** Warforge **0.1.12**
+- **Current release:** Warforge **0.1.12** (signed Windows installer + Linux x86_64 tar.gz)
 - **Downloads:** https://github.com/Rabid-702/warforge-releases/releases
 - **Discord:** https://discord.gg/D3JWeEtyVT
 - **YouTube:** https://www.youtube.com/@WarForge2.0
@@ -23,6 +23,17 @@ source code.
 3. Run Setup. Administrator approval is required because Warforge installs
    to `C:\Program Files\Warforge` by default.
 4. Verify Windows shows publisher **Cody Snyder** before continuing.
+
+### Linux x86_64
+
+Download `Warforge-0.1.12-linux-x86_64.tar.gz` from the v0.1.12 release:
+https://github.com/Rabid-702/warforge-releases/releases/download/v0.1.12/Warforge-0.1.12-linux-x86_64.tar.gz
+
+Extract it, then run `./Warforge.x86_64` from the extracted `Warforge`
+folder. The Linux build is boot-verified headless; desktop playtest
+reports are welcome in Discord. It is not code-signed (Linux signing is
+not part of the Windows Azure Artifact Signing setup), and the in-game
+auto-updater is Windows-oriented.
 
 Warforge 0.1.12 is the first signed release. The game executable, terrain
 library, and Setup installer are code-signed through Azure Artifact
@@ -58,8 +69,8 @@ version, and what you were doing when it happened.
 These are practical playtest guidelines, not a guaranteed minimum-spec
 promise:
 
-- Windows 10 or Windows 11, 64-bit
-- Administrator rights for installation
+- Windows 10 or Windows 11, 64-bit, or Linux x86_64
+- Administrator rights for Windows installation
 - About 2 GB free disk space recommended for download, install, updates,
   settings, and saves
 - 8 GB system RAM recommended; more helps larger maps
