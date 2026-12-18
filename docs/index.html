@@ -58,6 +58,7 @@ main{max-width:var(--max);margin:auto;padding:0 22px 90px}
 h1{margin:.08em 0 .12em;font-size:clamp(3.4rem,10vw,7.5rem);line-height:.92;letter-spacing:.02em;font-weight:950;
   background:linear-gradient(180deg,#fff8ea 15%,#ffd08a 48%,var(--ember) 78%,#8a2d05);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 22px rgba(255,122,26,.35))}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1{color:var(--ember-hot);background:none}}
 .tagline{font-size:clamp(1.2rem,2.4vw,1.55rem);color:#fff3df;max-width:38ch;margin:0 0 10px}
 .honest{color:var(--muted);max-width:58ch}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
