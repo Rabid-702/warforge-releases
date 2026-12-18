@@ -1,0 +1,111 @@
+WARFORGE — PLAYTEST LICENSE AND INSTALL NOTES
+Current signed release: 0.1.12
+
+CS Publishing presents a Just In Time Studios game.
+Developer: Just In Time Studios
+Publisher branding: CS Publishing
+Signed Windows publisher: Cody Snyder
+
+Welcome to Warforge.
+
+Warforge is an early 3D real-time strategy playtest build, not a finished
+retail release. Features, balance, maps, performance, and save
+compatibility may change between versions.
+
+SIGNED INSTALLER / SMARTSCREEN
+Warforge 0.1.12 is the first signed release. Warforge.exe, its terrain
+library, and Setup are code-signed through Azure Artifact Signing and
+timestamped. Windows should show publisher Cody Snyder.
+
+Signed does not mean instant SmartScreen trust. Reputation for this new
+publisher identity is still building, so Windows may show "Windows
+protected your PC" on early signed releases. Only continue if this
+installer came from the official Warforge releases repository and the
+publisher reads Cody Snyder:
+https://github.com/Rabid-702/warforge-releases/releases
+
+MULTIPLAYER STATUS
+Single-player skirmish against the AI is the main playable mode.
+Home-LAN lobby/staging join has been proven on real hardware.
+In-match multiplayer unit/order synchronization is still in development.
+Staging/joining is not finished online or LAN match play. No public
+matchmaking, accounts, or cloud saves are offered in 0.1.12.
+LAN testers should use the same Warforge version on the same home network.
+
+INSTALL, UPDATE, AND UNINSTALL
+Setup requires administrator approval and installs to
+C:\Program Files\Warforge by default. Running a newer Setup over an
+existing install updates the game files in place.
+
+Warforge checks the official GitHub Releases version.json manifest over
+HTTPS when the game opens. If a newer version exists, it may prompt you to
+download and install it. Downloads are verified against the manifest
+SHA-256 before installation. Offline or failed checks do not block the
+menu.
+
+Settings and saves are stored outside the install folder in Godot user
+data and are kept during updates and uninstall. Uninstall through Windows
+Settings > Apps > Installed apps > Warforge, or the Start Menu Uninstall
+Warforge shortcut. Uninstall removes game files, shortcuts, firewall
+rules, and uninstall registration; it deliberately keeps settings/saves.
+
+SYSTEM GUIDANCE
+Windows 10 or Windows 11, 64-bit. About 2 GB free disk space recommended
+for download, install, updates, settings, and saves. 8 GB system RAM
+recommended. Use Low settings and 720p on older integrated graphics.
+Internet is needed for downloads/update checks; same home network/Wi-Fi
+is needed for LAN lobby testing. These are practical playtest guidelines,
+not a guaranteed minimum-spec promise.
+
+FIREWALL
+Setup adds Windows Firewall rules for Warforge.exe: inbound TCP 24565 and
+UDP 24566 on Private networks for LAN lobby/discovery, and outbound TCP
+443 for HTTPS update checks/downloads. No router port-forwarding is
+required for update checks or same-network LAN testing.
+
+PRIVACY
+Warforge 0.1.12 has no user accounts, advertising, analytics, or gameplay
+telemetry in the game source checked for this release. Network activity is
+limited to HTTPS update checks/downloads from GitHub Releases and
+local-network discovery/lobby traffic when you use LAN features. GitHub
+and your network provider can see ordinary connection information such as
+IP address and request time under their own policies. Settings, saves,
+and local logs stay on your PC unless you choose to send them to support.
+
+COPYRIGHT AND PLAYTEST LICENSE
+Copyright 2026 Cody Snyder. Warforge is developed by Just In Time Studios
+and presented under CS Publishing branding. All rights reserved.
+
+You may install and play official Warforge playtest builds for personal,
+non-commercial use. You may share links to the official releases
+repository and post screenshots/video of your own gameplay with credit to
+Warforge / Just In Time Studios.
+
+Unless separate written permission says otherwise, you may not sell,
+redistribute, sublicense, or repackage Warforge or its assets; claim the
+game or assets as your own; remove copyright or publisher notices; or use
+Warforge branding to imply endorsement. Reverse engineering is prohibited
+except where applicable law expressly permits it despite this restriction.
+
+Feedback, bug reports, and suggestions you voluntarily submit may be used
+to improve Warforge without payment or obligation to credit, although
+credit is appreciated where practical.
+
+Warforge is provided "AS IS", without warranties of any kind, express or
+implied, including fitness for a particular purpose and non-infringement.
+To the maximum extent permitted by law, Cody Snyder, Just In Time
+Studios, and CS Publishing are not liable for damages arising from use of,
+or inability to use, this playtest build. Nothing here limits liability
+that cannot legally be limited.
+
+Third-party engine, library, font, and asset notices included with the
+game remain in force for those components.
+
+SUPPORT
+Discord: https://discord.gg/QuT87S3ZP
+YouTube: https://www.youtube.com/@WarForge2.0
+Business inquiries: playwarforge@gmail.com
+Downloads: https://github.com/Rabid-702/warforge-releases/releases
+
+By continuing, you agree to install Warforge on this PC under the terms
+above.
