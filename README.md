@@ -124,14 +124,18 @@ from this official repository.
 
 ## Privacy
 
-Warforge 0.1.12 has no user accounts, advertising, analytics, or gameplay
-telemetry in the game source checked for this release.
+Warforge has no advertising, analytics, or silent telemetry. Version 0.1.22
+adds opt-in crash & performance reports, **off by default**: nothing is sent
+unless you turn sharing on and choose to send a report. Reports are stored
+locally and manual-send only until a reporting endpoint is announced; you can
+view or delete queued reports in game.
 
 Network activity is limited to:
 
 - HTTPS update-manifest checks and update downloads from GitHub Releases
   when the game opens or you choose to update;
-- local-network discovery/lobby traffic when you use LAN features.
+- local-network discovery/lobby traffic when you use LAN features;
+- Epic Online Services (EOS) traffic when you use EOS online play.
 
 As with any download, GitHub and your network provider can see ordinary
 connection information such as IP address and request time under their own
