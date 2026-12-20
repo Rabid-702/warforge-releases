@@ -2,19 +2,69 @@
 
 **CS Publishing presents — a Just In Time Studios game.**
 
-Warforge is a 3D real-time strategy game in active development. Build a
-base, command your faction, and fight for the forge. This repository hosts
-official Windows installer and Linux releases only; it does not contain the game
-source code.
+[![Watch Warforge gameplay](https://img.youtube.com/vi/ajDqyv1F124/hqdefault.jpg)](https://youtu.be/ajDqyv1F124)
+
+▶ **[Watch gameplay on YouTube](https://youtu.be/ajDqyv1F124)** · ⬇ **[Download Warforge 0.1.22 and join the playtest](https://github.com/Rabid-702/warforge-releases/releases/tag/v0.1.22)** · 💬 **[Join Discord](https://discord.gg/QuT87S3ZP)**
+
+Warforge is an early 3D real-time strategy playtest. Build a base, gather,
+defend, and push against the AI — then tell us what breaks. This repository
+hosts official Windows installer and Linux releases only; it does not contain
+the game source code.
+
+> **Playtest ask:** download 0.1.22, play one skirmish (or a two-device
+> LAN/EOS match if you have a partner), and report back in Discord
+> **#bug-reports** using the feedback template below. We measure progress by
+> new testers, returning testers, and useful feedback — not stars.
 
 - **Developer:** Just In Time Studios
 - **Publisher branding:** CS Publishing
 - **Signed Windows publisher:** **Cody Snyder**
-- **Current release:** Warforge **0.1.12** (signed Windows installer + Linux x86_64 tar.gz)
-- **Downloads:** https://github.com/Rabid-702/warforge-releases/releases
-- **Discord:** https://discord.gg/D3JWeEtyVT
+- **Current release:** Warforge **0.1.22** (signed Windows installer + Linux x86_64 tar.gz)
+- **Platforms:** Windows 10/11 64-bit · Linux x86_64
+- **Downloads:** https://github.com/Rabid-702/warforge-releases/releases/tag/v0.1.22
+- **Site:** https://rabid-702.github.io/warforge-releases/
+- **itch.io:** https://justintimestudios.itch.io/warforge
+- **Discord:** https://discord.gg/QuT87S3ZP
 - **YouTube:** https://www.youtube.com/@WarForge2.0
 - **Business inquiries:** playwarforge@gmail.com
+
+## What works today / what's still rough (0.1.22)
+
+**Works / confirmed:**
+- Single-player skirmish against the AI is the main playable mode.
+- EOS short-code join, hangout chat, opposite-side match start, and match
+  sync were confirmed on real PC + tablet hardware in 0.1.21.
+- LAN lobby, chat, and versus sync have been proven on real hardware.
+- 0.1.22 adds real EOS ping numbers, an honest signal meter, a smaller
+  extractor that fits near-base nodes, top-HUD team chips, a tablet shader
+  crash fix, and opt-in crash/performance reports (off by default).
+
+**Still rough / retest owed:**
+- 0.1.22 EOS ping, tablet survival through HQ destruction, extractor fit,
+  and team chips await confirmation on player hardware.
+- EOS voice and a full EOS match to completion are unproven.
+- No campaign yet. Air and naval come last, by design.
+- New Aegis buildings (Barracks, Heavy Factory, University, Orbital Lance)
+  are laced in for the next build — **not live in 0.1.22**.
+- Intel clips are target reference for where art is headed, not a claim of
+  finished in-game quality.
+- Performance is still tuning on modest GPUs; use Low / 720p on older
+  integrated graphics.
+
+## Feedback template
+
+Copy this into Discord **#bug-reports** (new testers: say hello first —
+welcome path is pinned there):
+
+```text
+Version: 0.1.22
+Device/OS: (e.g. Windows 11 PC, RTX 3060 / Linux distro + GPU / tablet)
+Mode: skirmish / LAN / EOS
+What I tried:
+What happened:
+Ping (multiplayer): 
+Screenshot/video if you have one:
+```
 
 ## Download and install
 
@@ -26,8 +76,8 @@ source code.
 
 ### Linux x86_64
 
-Download `Warforge-0.1.12-linux-x86_64.tar.gz` from the v0.1.12 release:
-https://github.com/Rabid-702/warforge-releases/releases/download/v0.1.12/Warforge-0.1.12-linux-x86_64.tar.gz
+Download `Warforge-0.1.22-linux-x86_64.tar.gz` from the v0.1.22 release:
+https://github.com/Rabid-702/warforge-releases/releases/download/v0.1.22/Warforge-0.1.22-linux-x86_64.tar.gz
 
 Extract it, then run `./Warforge.x86_64` from the extracted `Warforge`
 folder. The Linux build is boot-verified headless; desktop playtest
@@ -35,7 +85,7 @@ reports are welcome in Discord. It is not code-signed (Linux signing is
 not part of the Windows Azure Artifact Signing setup), and the in-game
 auto-updater is Windows-oriented.
 
-Warforge 0.1.12 is the first signed release. The game executable, terrain
+Warforge installers are signed releases (first signed: 0.1.12). The game executable, terrain
 library, and Setup installer are code-signed through Azure Artifact
 Signing and timestamped. Signing proves the publisher identity and that
 the files were not changed after signing.
@@ -52,17 +102,9 @@ reads **Cody Snyder**. Do not run copies from unknown sources.
 
 Warforge is an early playtest build, not a finished retail release.
 Features, balance, maps, performance, and save compatibility may change
-between versions.
-
-- Single-player skirmish against the AI is the main playable mode.
-- Home-LAN lobby/staging join has been proven on real hardware.
-- **In-match multiplayer unit/order synchronization is still in
-  development.** Staging/joining must not be read as finished online or
-  LAN match play.
-- No public matchmaking, accounts, or cloud saves are offered in 0.1.12.
-
-Please report what breaks in Discord, with your Warforge version, Windows
-version, and what you were doing when it happened.
+between versions. See "What works today / what's still rough" above —
+EOS join/chat/match sync are confirmed; 0.1.22 ping/tablet/voice/full-match
+retests are still owed, and Aegis lace-in is not live yet.
 
 ## System guidance
 
@@ -175,7 +217,7 @@ game remain in force for those components.
 
 ## Support
 
-- Discord: https://discord.gg/D3JWeEtyVT
+- Discord: https://discord.gg/QuT87S3ZP
 - YouTube: https://www.youtube.com/@WarForge2.0
 - Business inquiries: playwarforge@gmail.com
 - Downloads/releases: https://github.com/Rabid-702/warforge-releases/releases
