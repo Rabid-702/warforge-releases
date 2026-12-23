@@ -76,7 +76,8 @@ hr.hud-divider {
 <p><a class="btn" href="https://github.com/Rabid-702/warforge-releases/releases/tag/v0.1.23">Download free playtest 0.1.23</a>
 <a class="btn" href="https://discord.gg/QuT87S3ZP">Join the Discord</a></p>
 
-<h2>Factsheet</h2><table>
+<div class="wf-switcher" role="group" aria-label="Faction theme"><button type="button" data-faction="ironclad">Ironclad</button><button type="button" data-faction="aegis">Aegis</button><button type="button" data-faction="vanguard">Vanguard</button></div>
+<h2 class="reveal">Factsheet</h2><table>
 <tr><th>Title</th><td>Warforge</td></tr>
 <tr><th>Developer</th><td>Just In Time Studios</td></tr>
 <tr><th>Publisher</th><td>CS Publishing</td></tr>
@@ -88,12 +89,12 @@ hr.hud-divider {
 <tr><th>Press contact</th><td><a href="mailto:playwarforge@gmail.com">playwarforge@gmail.com</a></td></tr>
 </table>
 
-<h2>Descriptions</h2>
+<h2 class="reveal">Descriptions</h2>
 <p><b>One-liner:</b> Three factions. One war. A free RTS playtest where Ironclad scrappers, Aegis technologists, and medieval-modern Vanguard fight for the forge.</p>
 <p><b>Short:</b> Warforge is an in-development 3D real-time strategy game by Just In Time Studios. Build a base, survey and extract iron and oil, and push against the AI across Foundry Desert and Glacial Foundry. Each faction reads differently at game distance: Ironclad salvage industry, Aegis polished energy tech, and Vanguard violet-and-gold fortress warfare with modern weapons.</p>
 <p><b>Long:</b> Warforge is being built in the open as a free playtest. The current public build, 0.1.23, centres on single-player skirmish against the AI, with LAN and EOS online join, hangout chat, and match sync confirmed on real PC and tablet hardware; voice and full-match completion are still being retested and are not claimed as finished. Workers prospect iron and oil deposits and build extractors on them — there is no hand-mining. Bases are meant to feel alive: steam, beacons, scanning sensors, and housed floodlights with real light spill. The three factions are the identity of the game — Ironclad scrappers, Aegis technologists, and Vanguard, a medieval fortress faction carrying up-to-date weapons — and they are being brought up to one locked visual benchmark building by building. Campaign, air, and naval come later, in that order, on purpose. Expect rough edges; playtester feedback in Discord drives the fixes.</p>
 
-<h2>Features in the public playtest</h2><ul>
+<h2 class="reveal">Features in the public playtest</h2><ul>
 <li>3D RTS skirmish vs AI on Foundry Desert and Glacial Foundry</li>
 <li>Base building, survey-then-extract economy, fog of war, minimap, team hotkeys</li>
 <li>LAN and EOS short-code join, hangout chat, match sync (same version required)</li>
@@ -101,7 +102,7 @@ hr.hud-divider {
 </ul>
 
 <hr class="hud-divider">
-<h2>Screenshots — labelled honestly</h2>
+<h2 class="reveal">Screenshots — labelled honestly</h2>
 <p class="lede">In-game and in-engine images below. Key art and faction intel art are target/reference art, never presented as finished gameplay.</p>
 <div class="grid">
 <figure class="media-card"><img src="../assets/skirmish-setup.svg" alt="Skirmish setup screen, real in-game UI"><figcaption><b>Skirmish setup</b> — real in-game UI</figcaption></figure>
@@ -115,15 +116,15 @@ hr.hud-divider {
 </div>
 <p>Full-size screenshots are also on the <a href="https://justintimestudios.itch.io/warforge">itch.io page</a>. For a press asset ZIP (poster key art, icon, screenshots), email <a href="mailto:playwarforge@gmail.com">playwarforge@gmail.com</a>.</p>
 
-<h2>Key art</h2>
+<h2 class="reveal">Key art</h2>
 <figure class="media-card"><img src="https://img.itch.zone/aW1nLzM0MTc1NTY5LmpwZw==/original/9wiZCe.jpg" alt="Warforge Foundry Desert cauldron banner art"><figcaption><b>Foundry cauldron banner</b> — in-engine map render</figcaption></figure>
 
-<h2>Video</h2><ul>
+<h2 class="reveal">Video</h2><ul>
 <li><a href="https://youtu.be/ajDqyv1F124">Gameplay video</a></li>
 <li><a href="https://www.youtube.com/@WarForge2.0">YouTube — @WarForge2.0</a> (devlogs and faction intel; intel clips are target reference)</li>
 </ul>
 
-<h2>Honesty box — public build vs in development</h2><div class="box"><ul>
+<h2 class="reveal">Honesty box — public build vs in development</h2><div class="box"><ul>
 <li>Public today: 0.1.23 free playtest, skirmish vs AI, LAN/EOS join + chat + match sync.</li>
 <li>Still proving: EOS voice, full-match completion, ping/tablet retest.</li>
 <li>Later, on purpose: campaign, then air and naval last.</li>
@@ -131,7 +132,7 @@ hr.hud-divider {
 <li>AI tools were used in development and art concepts; screenshots are labelled honestly and no fake gameplay is claimed.</li>
 </ul></div>
 
-<h2>Links</h2><ul>
+<h2 class="reveal">Links</h2><ul>
 <li>Play: <a href="https://rabid-702.github.io/warforge-releases/">rabid-702.github.io/warforge-releases</a></li>
 <li>itch.io: <a href="https://justintimestudios.itch.io/warforge">justintimestudios.itch.io/warforge</a></li>
 <li>Discord: <a href="https://discord.gg/QuT87S3ZP">discord.gg/QuT87S3ZP</a></li>
@@ -142,152 +143,65 @@ hr.hud-divider {
 </ul>
 <p>© 2026 Cody Snyder. Developed by Just In Time Studios, presented under CS Publishing branding. Personal, non-commercial playtest use.</p>
 </main><style>
-/* Warforge site JS companion styles (reveal/spotlight/switcher/toast) */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.revealed{opacity:1;transform:none}
-.spotlight{position:relative}
-.wf-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+/* Companion styles for Cody's pasted JS (reveal/spotlight/switcher) — JS itself verbatim below */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+.media-card{position:relative}
+.media-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,176,65,.16),transparent 65%)}
-.spotlight:hover .wf-spot{opacity:1}
+.media-card:hover::after{opacity:1}
 .wf-switcher{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
-.wf-switch{cursor:pointer;font:inherit;font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;
+.wf-switcher button{cursor:pointer;font:inherit;font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;
   color:#f4f1e8;background:rgba(16,22,32,.85);border:1px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s}
-.wf-switch:hover{transform:translateY(-2px);border-color:var(--switch-accent)}
-.wf-switch.active{border-color:var(--switch-accent);box-shadow:0 0 18px var(--switch-accent)}
-.faction{transition:opacity .35s,transform .35s,box-shadow .35s}
-.faction-dim{opacity:.38;filter:saturate(.55)}
-.faction-lit{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.wf-copy{margin:6px 0 14px;cursor:pointer;font-size:1rem;padding:12px 22px}
-.wf-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:99;max-width:92vw;
-  background:#101620;color:#f4f1e8;border:1px solid var(--amber,#f5b041);border-radius:14px;
-  padding:14px 22px;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none}
-.wf-toast.show{transform:translate(-50%,0);opacity:1}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wf-toast{transition:none}}
+.wf-switcher button:hover{transform:translateY(-2px);border-color:var(--amber)}
+#copy-template{margin:6px 0 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.media-card::after{transition:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script>
-/* Warforge site JS — copy template, scroll reveal, spotlight, faction switcher.
-   Progressive enhancement only: page is fully readable with JS off.
-   No analytics, no network calls, nothing leaves the browser. */
-(function () {
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.add("js");
+// 1. One-click copy for the #bug-reports template
+document.getElementById('copy-template')?.addEventListener('click', async (e) => {
+  const text = document.getElementById('bug-template').innerText;
+  await navigator.clipboard.writeText(text);
+  const btn = e.currentTarget;
+  btn.textContent = 'COPIED ✓';
+  setTimeout(() => (btn.textContent = 'COPY TEMPLATE'), 1800);
+});
 
-  /* ---- toast ---- */
-  var toast = document.createElement("div");
-  toast.className = "wf-toast";
-  toast.setAttribute("role", "status");
-  toast.setAttribute("aria-live", "polite");
-  document.body.appendChild(toast);
-  var toastTimer = null;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
-  }
-
-  /* ---- copy feedback template ---- */
-  var pre = document.querySelector("pre");
-  if (pre && /Version:/.test(pre.textContent)) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn-glass wf-copy";
-    btn.textContent = "Copy bug-report template";
-    pre.parentNode.insertBefore(btn, pre);
-    btn.addEventListener("click", function () {
-      var text = pre.textContent.trim() + "\n";
-      function done() { showToast("Template copied — paste it in Discord #bug-reports"); }
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); }
-        catch (e) { showToast("Copy failed — select the template text manually"); }
-        document.body.removeChild(ta);
+// 2. Scroll reveal for sections
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
     });
-  }
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  /* ---- scroll reveal ---- */
-  var revealEls = document.querySelectorAll("section, .media-card, .panel");
-  if (reduced || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("revealed"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("revealed");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-  }
+// 3. Mouse-tracked spotlight coordinates for .media-card
+document.querySelectorAll('.media-card').forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
 
-  /* ---- pointer spotlight on cards + hero ---- */
-  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".media-card, .panel, .hero").forEach(function (el) {
-      el.classList.add("spotlight");
-      var spot = document.createElement("span");
-      spot.className = "wf-spot";
-      spot.setAttribute("aria-hidden", "true");
-      el.appendChild(spot);
-      el.addEventListener("pointermove", function (ev) {
-        var r = el.getBoundingClientRect();
-        spot.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
-        spot.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
-      });
-    });
-  }
-
-  /* ---- faction switcher ---- */
-  var factions = [
-    { key: "all", label: "All factions", cls: null, accent: "#f5b041" },
-    { key: "iron", label: "Ironclad", cls: "f-iron", accent: "#f5b041" },
-    { key: "aegis", label: "Aegis", cls: "f-aegis", accent: "#38bdf8" },
-    { key: "vanguard", label: "Vanguard", cls: "f-vanguard", accent: "#a78bfa" }
-  ];
-  var grid = document.querySelector("#factions .grid");
-  if (grid) {
-    var bar = document.createElement("div");
-    bar.className = "wf-switcher";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Highlight a faction");
-    factions.forEach(function (f, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "wf-switch" + (i === 0 ? " active" : "");
-      b.textContent = f.label;
-      b.style.setProperty("--switch-accent", f.accent);
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      b.addEventListener("click", function () {
-        bar.querySelectorAll(".wf-switch").forEach(function (x) {
-          x.classList.remove("active");
-          x.setAttribute("aria-pressed", "false");
-        });
-        b.classList.add("active");
-        b.setAttribute("aria-pressed", "true");
-        document.documentElement.style.setProperty("--border",
-          f.accent + "40");
-        grid.querySelectorAll(".faction").forEach(function (card) {
-          var on = !f.cls || card.classList.contains(f.cls);
-          card.classList.toggle("faction-dim", !on);
-          card.classList.toggle("faction-lit", !!f.cls && on);
-        });
-        if (f.cls) showToast(f.label + " highlighted");
-      });
-      bar.appendChild(b);
-    });
-    grid.parentNode.insertBefore(bar, grid);
-  }
-})();
+// 4. Optional faction theme switcher
+const factionColors = {
+  ironclad: '#f5b041',
+  aegis: '#38bdf8',
+  vanguard: '#a78bfa',
+};
+document.querySelectorAll('[data-faction]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const color = factionColors[btn.dataset.faction];
+    document.documentElement.style.setProperty('--amber', color);
+  });
+});
 </script>
 </body></html>

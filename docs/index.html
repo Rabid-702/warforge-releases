@@ -221,9 +221,10 @@ hr.hud-divider {
 <ul class="badges"><li>Windows 10/11 · 64-bit</li><li>Linux x86_64 tar.gz</li><li>Signed · publisher Cody Snyder</li><li>Single-player skirmish</li><li>No ads · crash reports opt-in, off by default*</li></ul>
 </div></section>
 
-<section id="factions">
+<section id="factions" class="reveal">
 <h2>Three factions. <span class="accent">One forge.</span></h2>
 <p class="lede">All three are in development. Ironclad is the most complete today; Aegis and Vanguard are being brought up to the same visual benchmark, building by building.</p>
+<div class="wf-switcher" role="group" aria-label="Faction theme"><button type="button" data-faction="ironclad">Ironclad</button><button type="button" data-faction="aegis">Aegis</button><button type="button" data-faction="vanguard">Vanguard</button></div>
 <div class="grid grid-3">
 <article class="panel faction f-iron">
 <div class="art"><img src="assets/war-rig.svg" alt="Ironclad War-Rig, in-engine iso render, not gameplay HUD" loading="lazy"></div>
@@ -243,7 +244,7 @@ hr.hud-divider {
 </div></section>
 
 <hr class="hud-divider">
-<section id="gallery">
+<section id="gallery" class="reveal">
 <h2>From the <span class="accent">forge floor</span></h2>
 <p class="lede">Every image is labelled for what it is — in-game, in-engine render, or proof camera. No concept art passed off as gameplay.</p>
 <div class="gallery">
@@ -257,7 +258,7 @@ hr.hud-divider {
 <figure class="wide media-card"><img src="assets/battlefield.svg" alt="Foundry battlefield view from skirmish setup, in-game" loading="lazy"><figcaption><b>Foundry battlefield</b> — in-game view.</figcaption></figure>
 </div></section>
 
-<section id="features">
+<section id="features" class="reveal">
 <h2>What's in <span class="accent">0.1.23</span></h2>
 <div class="grid grid-2">
 <div class="panel"><ul class="clean">
@@ -274,7 +275,7 @@ hr.hud-divider {
 </ul><span class="rivets-b"><i></i><i></i></span></div>
 </div></section>
 
-<section id="controls">
+<section id="controls" class="reveal">
 <h2>Controls</h2>
 <div class="panel"><ul class="clean">
 <li><b>Select</b> — drag a box (<kbd>Shift</kbd> adds; double-click selects every unit of that type on screen).</li>
@@ -285,7 +286,7 @@ hr.hud-divider {
 <li>Xbox controller support is in development in the build — keyboard and mouse is the tested path.</li>
 </ul><span class="rivets-b"><i></i><i></i></span></div></section>
 
-<section id="status">
+<section id="status" class="reveal">
 <h2>Honest status &amp; <span class="accent">roadmap</span></h2>
 <div class="grid grid-2">
 <div class="panel warn"><h3 style="margin-top:0">Known issues</h3><ul class="clean">
@@ -304,7 +305,7 @@ hr.hud-divider {
 </ul><span class="rivets-b"><i></i><i></i></span></div>
 </div></section>
 
-<section id="playtest">
+<section id="playtest" class="reveal">
 <h2>Join the <span class="accent">playtest</span></h2>
 <p class="lede">One skirmish is enough. We measure progress by new testers, returning testers, and useful feedback — not stars. New Aegis buildings are laced for the next build, not live in 0.1.23; intel clips are target reference, not finished-quality claims.</p>
 <div class="grid grid-2">
@@ -315,7 +316,8 @@ hr.hud-divider {
 </ul><div class="cta"><a class="btn btn-fire" href="https://github.com/Rabid-702/warforge-releases/releases/tag/v0.1.23">⬇ Download 0.1.23</a></div><span class="rivets-b"><i></i><i></i></span></div>
 <div class="panel"><h3 style="margin-top:0">2 · Tell us what happened</h3>
 <p style="color:var(--muted)">Say hello in <a href="https://discord.gg/QuT87S3ZP">Discord</a>, then post in <b style="color:var(--ink)">#bug-reports</b>:</p>
-<pre style="white-space:pre-wrap;background:#0a0e14;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:.92rem">Version: 0.1.23
+<button type="button" id="copy-template" class="btn btn-glass">COPY TEMPLATE</button>
+<pre id="bug-template" style="white-space:pre-wrap;background:#0a0e14;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:.92rem">Version: 0.1.23
 Device/OS:
 Mode: skirmish / LAN / EOS
 What I tried:
@@ -324,7 +326,7 @@ Ping (multiplayer):</pre>
 <span class="rivets-b"><i></i><i></i></span></div>
 </div></section>
 
-<section id="download">
+<section id="download" class="reveal">
 <h2>Download <span class="accent">Warforge 0.1.23</span></h2>
 <div class="panel download">
 <img class="cs-art" src="assets/cs-publishing.svg" alt="CS Publishing isometric C/S artwork, supplied art shown unaltered" loading="lazy">
@@ -361,153 +363,66 @@ Ping (multiplayer):</pre>
 Personal, non-commercial playtest use. Provided “AS IS” without warranties.</p>
 </footer>
 <style>
-/* Warforge site JS companion styles (reveal/spotlight/switcher/toast) */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.revealed{opacity:1;transform:none}
-.spotlight{position:relative}
-.wf-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+/* Companion styles for Cody's pasted JS (reveal/spotlight/switcher) — JS itself verbatim below */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+.media-card{position:relative}
+.media-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,176,65,.16),transparent 65%)}
-.spotlight:hover .wf-spot{opacity:1}
+.media-card:hover::after{opacity:1}
 .wf-switcher{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
-.wf-switch{cursor:pointer;font:inherit;font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;
+.wf-switcher button{cursor:pointer;font:inherit;font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;
   color:#f4f1e8;background:rgba(16,22,32,.85);border:1px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s}
-.wf-switch:hover{transform:translateY(-2px);border-color:var(--switch-accent)}
-.wf-switch.active{border-color:var(--switch-accent);box-shadow:0 0 18px var(--switch-accent)}
-.faction{transition:opacity .35s,transform .35s,box-shadow .35s}
-.faction-dim{opacity:.38;filter:saturate(.55)}
-.faction-lit{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.wf-copy{margin:6px 0 14px;cursor:pointer;font-size:1rem;padding:12px 22px}
-.wf-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:99;max-width:92vw;
-  background:#101620;color:#f4f1e8;border:1px solid var(--amber,#f5b041);border-radius:14px;
-  padding:14px 22px;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none}
-.wf-toast.show{transform:translate(-50%,0);opacity:1}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wf-toast{transition:none}}
+.wf-switcher button:hover{transform:translateY(-2px);border-color:var(--amber)}
+#copy-template{margin:6px 0 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.media-card::after{transition:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script>
-/* Warforge site JS — copy template, scroll reveal, spotlight, faction switcher.
-   Progressive enhancement only: page is fully readable with JS off.
-   No analytics, no network calls, nothing leaves the browser. */
-(function () {
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.add("js");
+// 1. One-click copy for the #bug-reports template
+document.getElementById('copy-template')?.addEventListener('click', async (e) => {
+  const text = document.getElementById('bug-template').innerText;
+  await navigator.clipboard.writeText(text);
+  const btn = e.currentTarget;
+  btn.textContent = 'COPIED ✓';
+  setTimeout(() => (btn.textContent = 'COPY TEMPLATE'), 1800);
+});
 
-  /* ---- toast ---- */
-  var toast = document.createElement("div");
-  toast.className = "wf-toast";
-  toast.setAttribute("role", "status");
-  toast.setAttribute("aria-live", "polite");
-  document.body.appendChild(toast);
-  var toastTimer = null;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
-  }
-
-  /* ---- copy feedback template ---- */
-  var pre = document.querySelector("pre");
-  if (pre && /Version:/.test(pre.textContent)) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn-glass wf-copy";
-    btn.textContent = "Copy bug-report template";
-    pre.parentNode.insertBefore(btn, pre);
-    btn.addEventListener("click", function () {
-      var text = pre.textContent.trim() + "\n";
-      function done() { showToast("Template copied — paste it in Discord #bug-reports"); }
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); }
-        catch (e) { showToast("Copy failed — select the template text manually"); }
-        document.body.removeChild(ta);
+// 2. Scroll reveal for sections
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
     });
-  }
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  /* ---- scroll reveal ---- */
-  var revealEls = document.querySelectorAll("section, .media-card, .panel");
-  if (reduced || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("revealed"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("revealed");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-  }
+// 3. Mouse-tracked spotlight coordinates for .media-card
+document.querySelectorAll('.media-card').forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
 
-  /* ---- pointer spotlight on cards + hero ---- */
-  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".media-card, .panel, .hero").forEach(function (el) {
-      el.classList.add("spotlight");
-      var spot = document.createElement("span");
-      spot.className = "wf-spot";
-      spot.setAttribute("aria-hidden", "true");
-      el.appendChild(spot);
-      el.addEventListener("pointermove", function (ev) {
-        var r = el.getBoundingClientRect();
-        spot.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
-        spot.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
-      });
-    });
-  }
-
-  /* ---- faction switcher ---- */
-  var factions = [
-    { key: "all", label: "All factions", cls: null, accent: "#f5b041" },
-    { key: "iron", label: "Ironclad", cls: "f-iron", accent: "#f5b041" },
-    { key: "aegis", label: "Aegis", cls: "f-aegis", accent: "#38bdf8" },
-    { key: "vanguard", label: "Vanguard", cls: "f-vanguard", accent: "#a78bfa" }
-  ];
-  var grid = document.querySelector("#factions .grid");
-  if (grid) {
-    var bar = document.createElement("div");
-    bar.className = "wf-switcher";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Highlight a faction");
-    factions.forEach(function (f, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "wf-switch" + (i === 0 ? " active" : "");
-      b.textContent = f.label;
-      b.style.setProperty("--switch-accent", f.accent);
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      b.addEventListener("click", function () {
-        bar.querySelectorAll(".wf-switch").forEach(function (x) {
-          x.classList.remove("active");
-          x.setAttribute("aria-pressed", "false");
-        });
-        b.classList.add("active");
-        b.setAttribute("aria-pressed", "true");
-        document.documentElement.style.setProperty("--border",
-          f.accent + "40");
-        grid.querySelectorAll(".faction").forEach(function (card) {
-          var on = !f.cls || card.classList.contains(f.cls);
-          card.classList.toggle("faction-dim", !on);
-          card.classList.toggle("faction-lit", !!f.cls && on);
-        });
-        if (f.cls) showToast(f.label + " highlighted");
-      });
-      bar.appendChild(b);
-    });
-    grid.parentNode.insertBefore(bar, grid);
-  }
-})();
+// 4. Optional faction theme switcher
+const factionColors = {
+  ironclad: '#f5b041',
+  aegis: '#38bdf8',
+  vanguard: '#a78bfa',
+};
+document.querySelectorAll('[data-faction]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const color = factionColors[btn.dataset.faction];
+    document.documentElement.style.setProperty('--amber', color);
+  });
+});
 </script>
 </body>
 </html>
