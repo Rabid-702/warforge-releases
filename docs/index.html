@@ -360,5 +360,154 @@ Ping (multiplayer):</pre>
 <p>© 2026 Cody Snyder. Developed by Just In Time Studios, presented under CS Publishing branding.<br>
 Personal, non-commercial playtest use. Provided “AS IS” without warranties.</p>
 </footer>
+<style>
+/* Warforge site JS companion styles (reveal/spotlight/switcher/toast) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.revealed{opacity:1;transform:none}
+.spotlight{position:relative}
+.wf-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,176,65,.16),transparent 65%)}
+.spotlight:hover .wf-spot{opacity:1}
+.wf-switcher{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.wf-switch{cursor:pointer;font:inherit;font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:999px;
+  color:#f4f1e8;background:rgba(16,22,32,.85);border:1px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s}
+.wf-switch:hover{transform:translateY(-2px);border-color:var(--switch-accent)}
+.wf-switch.active{border-color:var(--switch-accent);box-shadow:0 0 18px var(--switch-accent)}
+.faction{transition:opacity .35s,transform .35s,box-shadow .35s}
+.faction-dim{opacity:.38;filter:saturate(.55)}
+.faction-lit{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.wf-copy{margin:6px 0 14px;cursor:pointer;font-size:1rem;padding:12px 22px}
+.wf-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:99;max-width:92vw;
+  background:#101620;color:#f4f1e8;border:1px solid var(--amber,#f5b041);border-radius:14px;
+  padding:14px 22px;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none}
+.wf-toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wf-toast{transition:none}}
+</style>
+<script>
+/* Warforge site JS — copy template, scroll reveal, spotlight, faction switcher.
+   Progressive enhancement only: page is fully readable with JS off.
+   No analytics, no network calls, nothing leaves the browser. */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  /* ---- toast ---- */
+  var toast = document.createElement("div");
+  toast.className = "wf-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+
+  /* ---- copy feedback template ---- */
+  var pre = document.querySelector("pre");
+  if (pre && /Version:/.test(pre.textContent)) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-glass wf-copy";
+    btn.textContent = "Copy bug-report template";
+    pre.parentNode.insertBefore(btn, pre);
+    btn.addEventListener("click", function () {
+      var text = pre.textContent.trim() + "\n";
+      function done() { showToast("Template copied — paste it in Discord #bug-reports"); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) { showToast("Copy failed — select the template text manually"); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  /* ---- scroll reveal ---- */
+  var revealEls = document.querySelectorAll("section, .media-card, .panel");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("revealed"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("revealed");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  /* ---- pointer spotlight on cards + hero ---- */
+  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".media-card, .panel, .hero").forEach(function (el) {
+      el.classList.add("spotlight");
+      var spot = document.createElement("span");
+      spot.className = "wf-spot";
+      spot.setAttribute("aria-hidden", "true");
+      el.appendChild(spot);
+      el.addEventListener("pointermove", function (ev) {
+        var r = el.getBoundingClientRect();
+        spot.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+        spot.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+      });
+    });
+  }
+
+  /* ---- faction switcher ---- */
+  var factions = [
+    { key: "all", label: "All factions", cls: null, accent: "#f5b041" },
+    { key: "iron", label: "Ironclad", cls: "f-iron", accent: "#f5b041" },
+    { key: "aegis", label: "Aegis", cls: "f-aegis", accent: "#38bdf8" },
+    { key: "vanguard", label: "Vanguard", cls: "f-vanguard", accent: "#a78bfa" }
+  ];
+  var grid = document.querySelector("#factions .grid");
+  if (grid) {
+    var bar = document.createElement("div");
+    bar.className = "wf-switcher";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Highlight a faction");
+    factions.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wf-switch" + (i === 0 ? " active" : "");
+      b.textContent = f.label;
+      b.style.setProperty("--switch-accent", f.accent);
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        bar.querySelectorAll(".wf-switch").forEach(function (x) {
+          x.classList.remove("active");
+          x.setAttribute("aria-pressed", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-pressed", "true");
+        document.documentElement.style.setProperty("--border",
+          f.accent + "40");
+        grid.querySelectorAll(".faction").forEach(function (card) {
+          var on = !f.cls || card.classList.contains(f.cls);
+          card.classList.toggle("faction-dim", !on);
+          card.classList.toggle("faction-lit", !!f.cls && on);
+        });
+        if (f.cls) showToast(f.label + " highlighted");
+      });
+      bar.appendChild(b);
+    });
+    grid.parentNode.insertBefore(bar, grid);
+  }
+})();
+</script>
 </body>
 </html>
