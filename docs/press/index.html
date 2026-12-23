@@ -13,7 +13,62 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@PlayWarforge">
 <meta name="twitter:title" content="Warforge Press Kit"><meta name="twitter:description" content="Three factions. One war. Warforge is a free in-development RTS where Ironclad scrappers, Aegis technologists, and medieval-modern Vanguard build bases and fight for the forge. Free playtest 0.1.23 for Windows and Linux.">
 <meta name="twitter:image" content="https://img.itch.zone/aW1nLzM0MTc1NTY5LmpwZw==/original/9wiZCe.jpg">
-<style>body{margin:0;background:#07090d;color:#f4f1e8;font:400 19px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px 80px}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.95;margin:.1em 0}h2{margin-top:56px}a{color:#ffb347}.lede{color:#c9c2b2;font-size:1.25rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}figure{margin:0;background:#151b24;border:1px solid rgba(255,179,71,.28);border-radius:18px;overflow:hidden}figure img{width:100%;display:block}figcaption{padding:12px 16px;color:#c9c2b2}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid rgba(255,179,71,.25);padding:10px;text-align:left;vertical-align:top}.box{background:#151b24;border:1px solid rgba(255,179,71,.28);border-radius:18px;padding:22px}.btn{display:inline-block;background:#ff7a1a;color:#1c0d02;font-weight:900;padding:14px 22px;border-radius:14px;text-decoration:none;margin:6px 8px 6px 0}</style></head>
+<style>body{margin:0;background:#07090d;color:#f4f1e8;font:400 19px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px 80px}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.95;margin:.1em 0}h2{margin-top:56px}a{color:#ffb347}.lede{color:#c9c2b2;font-size:1.25rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}figure{margin:0;background:#151b24;border:1px solid rgba(255,179,71,.28);border-radius:18px;overflow:hidden}figure img{width:100%;display:block}figcaption{padding:12px 16px;color:#c9c2b2}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid rgba(255,179,71,.25);padding:10px;text-align:left;vertical-align:top}.box{background:#151b24;border:1px solid rgba(255,179,71,.28);border-radius:18px;padding:22px}.btn{display:inline-block;background:#ff7a1a;color:#1c0d02;font-weight:900;padding:14px 22px;border-radius:14px;text-decoration:none;margin:6px 8px 6px 0}</style>
+<style>
+/* Cody pasted CSS Dec 23, 2026 — verbatim, do not edit */
+:root {
+  --bg: #080b10;
+  --panel: #101620;
+  --amber: #f5b041;   /* Ironclad */
+  --cyan: #38bdf8;    /* Aegis */
+  --violet: #a78bfa;  /* Vanguard */
+  --border: rgba(245, 176, 65, 0.25);
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Chamfered tactical card with hover lift */
+.media-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.media-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+  box-shadow: 0 0 24px rgba(245, 176, 65, 0.18);
+}
+
+.media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Glowing section divider */
+hr.hud-divider {
+  border: 0;
+  height: 1px;
+  margin: 2rem 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 176, 65, 0.65), transparent);
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .media-card { transition: none; }
+}
+</style>
+</head>
 <body><main>
 <p><a href="../">← Warforge home</a></p>
 <h1>WARFORGE PRESS KIT</h1>
@@ -45,22 +100,23 @@
 <li>Signed Windows installer and Linux x86_64 build; no ads, crash reports opt-in and off by default</li>
 </ul>
 
+<hr class="hud-divider">
 <h2>Screenshots — labelled honestly</h2>
 <p class="lede">In-game and in-engine images below. Key art and faction intel art are target/reference art, never presented as finished gameplay.</p>
 <div class="grid">
-<figure><img src="../assets/skirmish-setup.svg" alt="Skirmish setup screen, real in-game UI"><figcaption><b>Skirmish setup</b> — real in-game UI</figcaption></figure>
-<figure><img src="../assets/foundry-desert.svg" alt="Foundry Desert in-engine map render"><figcaption><b>Foundry Desert</b> — in-engine map render, proof camera, no HUD</figcaption></figure>
-<figure><img src="../assets/glacial-foundry.svg" alt="Glacial Foundry in-engine map render"><figcaption><b>Glacial Foundry</b> — in-engine map render, proof camera, no HUD</figcaption></figure>
-<figure><img src="../assets/battlefield.svg" alt="Foundry battlefield in-game view"><figcaption><b>Foundry battlefield</b> — in-game view</figcaption></figure>
-<figure><img src="../assets/aegis-power.svg" alt="Aegis Power Supply in engine"><figcaption><b>Aegis Power Supply</b> — in engine, locked visual benchmark</figcaption></figure>
-<figure><img src="../assets/bulwark.svg" alt="The Bulwark mech in-engine unit close-up"><figcaption><b>The Bulwark</b> — in-engine unit close-up</figcaption></figure>
-<figure><img src="../assets/war-rig.svg" alt="Ironclad War-Rig in-engine iso render"><figcaption><b>War-Rig</b> — in-engine iso render</figcaption></figure>
-<figure><img src="../assets/foundry-cauldron.svg" alt="Foundry Desert cauldron in-game"><figcaption><b>Foundry cauldron</b> — in-game</figcaption></figure>
+<figure class="media-card"><img src="../assets/skirmish-setup.svg" alt="Skirmish setup screen, real in-game UI"><figcaption><b>Skirmish setup</b> — real in-game UI</figcaption></figure>
+<figure class="media-card"><img src="../assets/foundry-desert.svg" alt="Foundry Desert in-engine map render"><figcaption><b>Foundry Desert</b> — in-engine map render, proof camera, no HUD</figcaption></figure>
+<figure class="media-card"><img src="../assets/glacial-foundry.svg" alt="Glacial Foundry in-engine map render"><figcaption><b>Glacial Foundry</b> — in-engine map render, proof camera, no HUD</figcaption></figure>
+<figure class="media-card"><img src="../assets/battlefield.svg" alt="Foundry battlefield in-game view"><figcaption><b>Foundry battlefield</b> — in-game view</figcaption></figure>
+<figure class="media-card"><img src="../assets/aegis-power.svg" alt="Aegis Power Supply in engine"><figcaption><b>Aegis Power Supply</b> — in engine, locked visual benchmark</figcaption></figure>
+<figure class="media-card"><img src="../assets/bulwark.svg" alt="The Bulwark mech in-engine unit close-up"><figcaption><b>The Bulwark</b> — in-engine unit close-up</figcaption></figure>
+<figure class="media-card"><img src="../assets/war-rig.svg" alt="Ironclad War-Rig in-engine iso render"><figcaption><b>War-Rig</b> — in-engine iso render</figcaption></figure>
+<figure class="media-card"><img src="../assets/foundry-cauldron.svg" alt="Foundry Desert cauldron in-game"><figcaption><b>Foundry cauldron</b> — in-game</figcaption></figure>
 </div>
 <p>Full-size screenshots are also on the <a href="https://justintimestudios.itch.io/warforge">itch.io page</a>. For a press asset ZIP (poster key art, icon, screenshots), email <a href="mailto:playwarforge@gmail.com">playwarforge@gmail.com</a>.</p>
 
 <h2>Key art</h2>
-<figure><img src="https://img.itch.zone/aW1nLzM0MTc1NTY5LmpwZw==/original/9wiZCe.jpg" alt="Warforge Foundry Desert cauldron banner art"><figcaption><b>Foundry cauldron banner</b> — in-engine map render</figcaption></figure>
+<figure class="media-card"><img src="https://img.itch.zone/aW1nLzM0MTc1NTY5LmpwZw==/original/9wiZCe.jpg" alt="Warforge Foundry Desert cauldron banner art"><figcaption><b>Foundry cauldron banner</b> — in-engine map render</figcaption></figure>
 
 <h2>Video</h2><ul>
 <li><a href="https://youtu.be/ajDqyv1F124">Gameplay video</a></li>

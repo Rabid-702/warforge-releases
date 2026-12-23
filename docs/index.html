@@ -139,6 +139,61 @@ footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-w
 @media (max-width:560px){body{font-size:18px}.gallery{grid-template-columns:1fr}figure.wide{grid-column:span 1}.hero{min-height:560px}.btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* Cody pasted CSS Dec 23, 2026 — verbatim, do not edit */
+:root {
+  --bg: #080b10;
+  --panel: #101620;
+  --amber: #f5b041;   /* Ironclad */
+  --cyan: #38bdf8;    /* Aegis */
+  --violet: #a78bfa;  /* Vanguard */
+  --border: rgba(245, 176, 65, 0.25);
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Chamfered tactical card with hover lift */
+.media-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.media-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+  box-shadow: 0 0 24px rgba(245, 176, 65, 0.18);
+}
+
+.media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Glowing section divider */
+hr.hud-divider {
+  border: 0;
+  height: 1px;
+  margin: 2rem 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 176, 65, 0.65), transparent);
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .media-card { transition: none; }
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -187,18 +242,19 @@ footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-w
 </article>
 </div></section>
 
+<hr class="hud-divider">
 <section id="gallery">
 <h2>From the <span class="accent">forge floor</span></h2>
 <p class="lede">Every image is labelled for what it is — in-game, in-engine render, or proof camera. No concept art passed off as gameplay.</p>
 <div class="gallery">
-<figure class="wide"><img src="assets/skirmish-setup.svg" alt="Skirmish setup screen, real in-game UI" loading="lazy"><figcaption><b>Skirmish setup</b> — real in-game UI. Choose battlefield, slots, AI.</figcaption></figure>
-<figure class="wide"><img src="assets/foundry-desert.svg" alt="Foundry Desert in-engine map render, proof camera, no HUD" loading="lazy"><figcaption><b>Foundry Desert</b> — in-engine map render, proof camera (no HUD).</figcaption></figure>
-<figure><img src="assets/bulwark.svg" alt="The Bulwark mech, in-engine unit close-up" loading="lazy"><figcaption><b>The Bulwark</b> — in-engine unit close-up.</figcaption></figure>
-<figure><img src="assets/war-rig.svg" alt="Ironclad War-Rig in-engine iso render" loading="lazy"><figcaption><b>War-Rig</b> — in-engine iso render. Bolt-ons change its role.</figcaption></figure>
-<figure><img src="assets/aegis-power.svg" alt="Aegis Power Supply in engine" loading="lazy"><figcaption><b>Aegis Power Supply</b> — in engine, locked benchmark.</figcaption></figure>
-<figure><img src="assets/glacial-foundry.svg" alt="Glacial Foundry in-engine map render, proof camera, no HUD" loading="lazy"><figcaption><b>Glacial Foundry</b> — in-engine render, proof camera (no HUD).</figcaption></figure>
-<figure class="wide"><img src="assets/foundry-cauldron.svg" alt="Foundry Desert cauldron, in-game" loading="lazy"><figcaption><b>Foundry cauldron</b> — in-game.</figcaption></figure>
-<figure class="wide"><img src="assets/battlefield.svg" alt="Foundry battlefield view from skirmish setup, in-game" loading="lazy"><figcaption><b>Foundry battlefield</b> — in-game view.</figcaption></figure>
+<figure class="wide media-card"><img src="assets/skirmish-setup.svg" alt="Skirmish setup screen, real in-game UI" loading="lazy"><figcaption><b>Skirmish setup</b> — real in-game UI. Choose battlefield, slots, AI.</figcaption></figure>
+<figure class="wide media-card"><img src="assets/foundry-desert.svg" alt="Foundry Desert in-engine map render, proof camera, no HUD" loading="lazy"><figcaption><b>Foundry Desert</b> — in-engine map render, proof camera (no HUD).</figcaption></figure>
+<figure class="media-card"><img src="assets/bulwark.svg" alt="The Bulwark mech, in-engine unit close-up" loading="lazy"><figcaption><b>The Bulwark</b> — in-engine unit close-up.</figcaption></figure>
+<figure class="media-card"><img src="assets/war-rig.svg" alt="Ironclad War-Rig in-engine iso render" loading="lazy"><figcaption><b>War-Rig</b> — in-engine iso render. Bolt-ons change its role.</figcaption></figure>
+<figure class="media-card"><img src="assets/aegis-power.svg" alt="Aegis Power Supply in engine" loading="lazy"><figcaption><b>Aegis Power Supply</b> — in engine, locked benchmark.</figcaption></figure>
+<figure class="media-card"><img src="assets/glacial-foundry.svg" alt="Glacial Foundry in-engine map render, proof camera, no HUD" loading="lazy"><figcaption><b>Glacial Foundry</b> — in-engine render, proof camera (no HUD).</figcaption></figure>
+<figure class="wide media-card"><img src="assets/foundry-cauldron.svg" alt="Foundry Desert cauldron, in-game" loading="lazy"><figcaption><b>Foundry cauldron</b> — in-game.</figcaption></figure>
+<figure class="wide media-card"><img src="assets/battlefield.svg" alt="Foundry battlefield view from skirmish setup, in-game" loading="lazy"><figcaption><b>Foundry battlefield</b> — in-game view.</figcaption></figure>
 </div></section>
 
 <section id="features">
