@@ -1,5 +1,7 @@
 # Warforge
 
+![Warforge key art](docs/assets/warforge-key-art.svg)
+
 **CS Publishing presents — a Just In Time Studios game.**
 
 [![Watch Warforge gameplay](https://img.youtube.com/vi/ajDqyv1F124/hqdefault.jpg)](https://youtu.be/ajDqyv1F124)
